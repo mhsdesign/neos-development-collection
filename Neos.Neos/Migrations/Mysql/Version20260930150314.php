@@ -27,7 +27,7 @@ final class Version20260930150314 extends AbstractMigration
         );
 
         if ($schema->getTable('neos_asset_usage')->getPrimaryKey() === null) {
-            $this->addSql('ALTER TABLE `neos_asset_usage` MODIFY `contentrepositoryid` char(16) NOT NULL, ADD PRIMARY KEY (`contentrepositoryid`, `assetid`,`workspacename`,`nodeaggregateid`,`origindimensionspacepointhash`,`propertyname`)');
+            $this->addSql('ALTER TABLE `neos_asset_usage` MODIFY `contentrepositoryid` char(16) NOT NULL, ADD PRIMARY KEY (`contentrepositoryid`, `assetid`, `originalassetid`, `workspacename`,`nodeaggregateid`,`origindimensionspacepointhash`,`propertyname`)');
         }
 
         if ($schema->getTable('neos_asset_usage')->hasIndex('IDX_14C94F11044B499EB28F27DAEAC5D4BB')) {
